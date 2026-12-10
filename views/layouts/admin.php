@@ -20,15 +20,15 @@ $error = flash('error');
     <title><?= e($pageTitle ?? 'Panel administrativo') ?> — <?= e($appName) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset('assets/css/app.css') ?>">
 </head>
-<body class="min-h-screen bg-cream">
+<body class="admin-shell min-h-screen bg-white text-black">
 <div class="flex min-h-screen">
     <!-- Sidebar -->
-    <aside data-admin-sidebar class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full bg-brand-950 p-5 text-white transition-transform lg:static lg:translate-x-0">
+    <aside data-admin-sidebar class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full border-r border-crimson/45 bg-black p-5 text-white transition-transform lg:static lg:translate-x-0">
         <div class="flex items-center gap-3 px-2 py-2">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-serif text-lg font-semibold text-brand-950">Y</span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-crimson font-display text-lg font-semibold text-white">Y</span>
             <div>
                 <p class="font-serif text-lg font-semibold leading-tight"><?= e($appName) ?></p>
                 <p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Admin</p>
