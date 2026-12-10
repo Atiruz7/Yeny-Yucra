@@ -1,0 +1,20 @@
+# Dependencias
+/node_modules
+/vendor
+
+# Entorno y base de datos
+/.env
+/database/db.sqlite
+/database/db.sqlite-*
+/database/*.sqlite
+
+# Archivos subidos por el usuario
+/public/assets/uploads/*
+!/public/assets/uploads/**/.gitkeep
+
+# Temporales
+/storage/*.log
+/storage/*.txt
+/storage/cookies*
+/storage/test.*
+.DS_Store
