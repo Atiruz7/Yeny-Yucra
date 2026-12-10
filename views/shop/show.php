@@ -3,39 +3,67 @@
 /** @var array $images */
 /** @var array $otherProducts */
 
+$id = (int) $product['id'];
+$category = trim((string) ($product['category'] ?? ''));
+$inStock = !isset($product['in_stock']) || (int) $product['in_stock'] === 1;
 $pageTitle = $product['title'] . ' — ' . config('app.name');
 $pageDescription = (string) ($product['description'] ?? '');
-$price = money(isset($product['price']) ? (float) $product['price'] : null);
-$waMessage = 'Hola, estoy interesado(a) en el producto "' . $product['title'] . '". ¿Podrías darme más información?';
+$priceNum = isset($product['price']) && (float) $product['price'] > 0 ? (float) $product['price'] : null;
+$priceLabel = money($priceNum) ?: 'Consultar';
 $mainImage = $images[0]['path'] ?? null;
+$mainImageUrl = $mainImage ? upload_path($mainImage) : '';
+$waOutMessage = 'Hola, me interesa el producto "' . $product['title'] . '". ¿Podrías avisarme cuando vuelva a estar disponible?';
+
+$cartPayload = json_encode([
+    'id' => $id,
+    'title' => (string) $product['title'],
+    'price' => $priceNum,
+    'image' => $mainImageUrl,
+    'url' => url('/tienda/' . $id),
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?>
-<section class="container-x py-10">
-    <nav class="flex items-center gap-2 text-sm text-white/50">
-        <a href="<?= url('/') ?>" class="hover:text-crimson">Inicio</a>
-        <span>/</span>
+
+<section class="container-x py-10 <?= $inStock ? 'pb-28 md:pb-12' : '' ?>">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-black/50 dark:text-white/50">
         <a href="<?= url('/tienda') ?>" class="hover:text-crimson">Tienda</a>
-        <span>/</span>
-        <span class="truncate text-white/80"><?= e($product['title']) ?></span>
+        <?php if ($category !== ''): ?>
+            <span>›</span>
+            <a href="<?= url('/tienda?categoria=' . rawurlencode($category)) ?>" class="hover:text-crimson"><?= e($category) ?></a>
+        <?php endif; ?>
+        <span>›</span>
+        <span class="truncate text-black/80 dark:text-white/80"><?= e($product['title']) ?></span>
     </nav>
 
-    <div class="mt-8 grid gap-10 lg:grid-cols-2">
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
         <!-- Galería -->
         <div>
-            <div class="overflow-hidden rounded-4xl border border-crimson/45 bg-white shadow-card">
+            <div class="relative overflow-hidden rounded-3xl border border-black/10 bg-white shadow-card dark:border-crimson/45">
                 <div class="aspect-square w-full">
                     <?php if ($mainImage): ?>
-                        <img id="product-main-image" src="<?= e(upload_path($mainImage)) ?>" alt="<?= e($product['title']) ?>" class="h-full w-full object-cover">
+                        <img id="product-main-image" src="<?= e($mainImageUrl) ?>" alt="<?= e($product['title']) ?>" class="h-full w-full object-cover">
                     <?php else: ?>
-                        <div class="flex h-full w-full items-center justify-center bg-black/5 text-crimson/65"><?= icon('bag', 'h-24 w-24') ?></div>
+                        <div class="flex h-full w-full items-center justify-center bg-black/5 text-crimson/60">
+                            <?= icon('bag', 'h-24 w-24') ?>
+                        </div>
                     <?php endif; ?>
                 </div>
+                <?php if (!$inStock): ?>
+                    <span class="absolute left-4 top-4 rounded-full bg-black/85 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
+                        Agotado
+                    </span>
+                <?php endif; ?>
             </div>
 
             <?php if (count($images) > 1): ?>
-                <div class="mt-4 grid grid-cols-4 gap-3">
+                <div class="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
                     <?php foreach ($images as $i => $img): ?>
-                        <button type="button" data-gallery-thumb data-src="<?= e(upload_path($img['path'])) ?>" class="overflow-hidden rounded-2xl border-2 <?= $i === 0 ? 'border-crimson' : 'border-transparent' ?> bg-white">
-                            <img src="<?= e(upload_path($img['path'])) ?>" alt="Vista <?= $i + 1 ?>" class="aspect-square h-full w-full object-cover">
+                        <button
+                            type="button"
+                            data-gallery-thumb
+                            data-src="<?= e(upload_path($img['path'])) ?>"
+                            class="h-20 w-20 shrink-0 snap-start overflow-hidden rounded-2xl border-2 <?= $i === 0 ? 'border-crimson' : 'border-transparent' ?> bg-white"
+                        >
+                            <img src="<?= e(upload_path($img['path'])) ?>" alt="Vista <?= $i + 1 ?>" class="h-full w-full object-cover">
                         </button>
                     <?php endforeach; ?>
                 </div>
@@ -43,51 +71,111 @@ $mainImage = $images[0]['path'] ?? null;
         </div>
 
         <!-- Detalle -->
-        <div class="lg:py-6">
-            <span class="badge"><?= icon('bag', 'h-4 w-4') ?> Tienda virtual</span>
-            <h1 class="mt-5 font-display text-3xl font-semibold text-white sm:text-4xl"><?= e($product['title']) ?></h1>
-            <?php if ($price): ?>
-                <p class="mt-4 text-2xl font-semibold text-crimson"><?= e($price) ?></p>
+        <div class="flex flex-col md:py-4">
+            <?php if ($category !== ''): ?>
+                <span class="text-xs font-semibold uppercase tracking-wider text-crimson"><?= e($category) ?></span>
+            <?php else: ?>
+                <span class="badge w-fit"><?= icon('bag', 'h-4 w-4') ?> Tienda virtual</span>
             <?php endif; ?>
+
+            <h1 class="mt-3 font-display text-3xl font-semibold text-black dark:text-white sm:text-4xl">
+                <?= e($product['title']) ?>
+            </h1>
+
+            <p class="mt-4 text-3xl font-bold text-crimson"><?= e($priceLabel) ?></p>
 
             <?php if (!empty($product['description'])): ?>
-                <div class="prose prose-sm mt-6 max-w-none whitespace-pre-line text-lg leading-relaxed text-white/75"><?= e($product['description']) ?></div>
+                <div class="mt-6 whitespace-pre-line text-base leading-relaxed text-black/75 dark:text-white/75 sm:text-lg">
+                    <?= e($product['description']) ?>
+                </div>
             <?php endif; ?>
 
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="<?= e(whatsapp_link($waMessage)) ?>" target="_blank" rel="noopener" class="btn-primary">
-                    <?= icon('whatsapp', 'h-5 w-5') ?><span>Comprar por WhatsApp</span>
-                </a>
-                <a href="<?= url('/tienda') ?>" class="btn-outline">Seguir comprando</a>
-            </div>
+            <?php if ($inStock): ?>
+                <!-- Selector de cantidad + Agregar al carrito -->
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-detail-cart>
+                    <div class="inline-flex h-12 items-center justify-between rounded-full border border-black/20 bg-white px-2 text-black dark:border-white/25 dark:bg-black dark:text-white">
+                        <button
+                            type="button"
+                            data-qty-dec
+                            disabled
+                            aria-label="Disminuir cantidad"
+                            class="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-35 dark:hover:bg-white/10"
+                        >
+                            <?= icon('minus', 'h-4 w-4') ?>
+                        </button>
+                        <span data-qty-value class="min-w-[2.5rem] text-center text-sm font-bold">1</span>
+                        <button
+                            type="button"
+                            data-qty-inc
+                            aria-label="Aumentar cantidad"
+                            class="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-black/5 dark:hover:bg-white/10"
+                        >
+                            <?= icon('plus', 'h-4 w-4') ?>
+                        </button>
+                    </div>
 
-            <div class="mt-8 grid gap-3 rounded-3xl border border-crimson/65 bg-crimson/45 p-6 text-sm text-white/90">
-                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-white') ?> Atención personalizada por WhatsApp</p>
-                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-white') ?> Productos seleccionados con cuidado</p>
-                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-white') ?> Coordinamos el envío contigo</p>
+                    <button
+                        type="button"
+                        data-detail-add
+                        data-product="<?= e($cartPayload ?: '{}') ?>"
+                        class="btn-primary h-12 flex-1 text-base"
+                    >
+                        <?= icon('bag', 'h-5 w-5') ?>
+                        <span data-detail-add-label>Agregar al carrito</span>
+                    </button>
+                </div>
+
+                <div class="mt-6 flex items-center gap-3 text-xs text-black/60 dark:text-white/60">
+                    <?= icon('whatsapp', 'h-4 w-4 text-crimson') ?>
+                    <span>Arma tu carrito y envía tu pedido completo por WhatsApp.</span>
+                </div>
+            <?php else: ?>
+                <div class="mt-8 rounded-3xl border border-crimson/45 bg-crimson/10 p-6 text-sm text-black dark:border-crimson/65 dark:bg-crimson/45 dark:text-white">
+                    <p class="font-semibold">Este producto está agotado por ahora.</p>
+                    <p class="mt-1 opacity-80">Escríbenos para saber cuándo vuelve.</p>
+                    <a href="<?= e(whatsapp_link($waOutMessage)) ?>" target="_blank" rel="noopener" class="btn-primary mt-4">
+                        <?= icon('whatsapp', 'h-4 w-4') ?>
+                        <span>Consultar por WhatsApp</span>
+                    </a>
+                </div>
+            <?php endif; ?>
+
+            <div class="mt-8 grid gap-3 rounded-3xl border border-black/10 bg-black/[0.03] p-6 text-sm text-black/80 dark:border-crimson/45 dark:bg-crimson/20 dark:text-white/90">
+                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-crimson') ?> Atención personalizada por WhatsApp</p>
+                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-crimson') ?> Productos seleccionados con cuidado</p>
+                <p class="flex items-center gap-3"><?= icon('check', 'h-5 w-5 text-crimson') ?> Coordinamos el envío contigo</p>
             </div>
         </div>
     </div>
 </section>
 
+<?php if ($inStock): ?>
+    <!-- Barra fija móvil -->
+    <div class="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-4 py-3 backdrop-blur-md dark:border-crimson/45 dark:bg-black/95 md:hidden">
+        <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-black dark:text-white"><?= e($product['title']) ?></p>
+                <p class="text-sm font-bold text-crimson"><?= e($priceLabel) ?></p>
+            </div>
+            <button
+                type="button"
+                data-detail-add-mobile
+                data-product="<?= e($cartPayload ?: '{}') ?>"
+                class="btn-primary shrink-0 px-5 py-2.5 text-xs"
+            >
+                <?= icon('plus', 'h-4 w-4') ?>
+                <span>Agregar</span>
+            </button>
+        </div>
+    </div>
+<?php endif; ?>
+
 <?php if (!empty($otherProducts)): ?>
 <section class="container-x pb-8 pt-10">
-    <h2 class="font-display text-2xl font-semibold text-white">También te puede interesar</h2>
-    <div class="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
+    <h2 class="font-display text-2xl font-semibold text-black dark:text-white">También te puede interesar</h2>
+    <div class="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
         <?php foreach ($otherProducts as $p): ?>
-            <a href="<?= url('/tienda/' . (int) $p['id']) ?>" class="group card flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-soft">
-                <div class="aspect-square w-full overflow-hidden bg-black/5">
-                    <?php if (!empty($p['image'])): ?>
-                        <img src="<?= e(upload_path($p['image'])) ?>" alt="<?= e($p['title']) ?>" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                    <?php else: ?>
-                        <div class="flex h-full w-full items-center justify-center text-crimson/65"><?= icon('bag', 'h-12 w-12') ?></div>
-                    <?php endif; ?>
-                </div>
-                <div class="p-5">
-                    <h3 class="font-display text-base font-semibold text-black"><?= e($p['title']) ?></h3>
-                    <span class="mt-2 block text-sm font-semibold text-crimson"><?= e(money(isset($p['price']) ? (float) $p['price'] : null) ?: '') ?></span>
-                </div>
-            </a>
+            <?php render_partial('partials/product-card', ['product' => $p]); ?>
         <?php endforeach; ?>
     </div>
 </section>

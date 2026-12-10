@@ -18,8 +18,10 @@ CREATE TABLE IF NOT EXISTS banners (
 CREATE TABLE IF NOT EXISTS products (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     title       TEXT    NOT NULL,
+    category    TEXT    DEFAULT '',
     price       REAL,
     description TEXT,
+    in_stock    INTEGER NOT NULL DEFAULT 1,
     active      INTEGER NOT NULL DEFAULT 1,
     created_at  TEXT    DEFAULT CURRENT_TIMESTAMP
 );

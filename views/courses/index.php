@@ -3,12 +3,12 @@
 $pageTitle = 'Cursos y mentorías — ' . config('app.name');
 $pageDescription = 'Programas y mentorías para tu desarrollo personal y financiero.';
 ?>
-<section class="relative overflow-hidden border-b border-crimson/45 bg-gradient-to-br from-crimson/45 via-black to-black text-white">
-    <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-crimson/45 blur-3xl"></div>
+<section class="relative overflow-hidden border-b border-black/10 bg-gradient-to-br from-crimson/10 via-white to-white text-black dark:border-crimson/45 dark:from-crimson/45 dark:via-black dark:to-black dark:text-white">
+    <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-crimson/15 blur-3xl dark:bg-crimson/45"></div>
     <div class="container-x relative py-16 sm:py-20">
         <span class="badge"><?= icon('academic', 'h-4 w-4') ?> Cursos y mentorías</span>
         <h1 class="mt-5 font-display text-4xl font-semibold sm:text-5xl">Aprende, crece y transforma</h1>
-        <p class="mt-4 max-w-xl text-lg text-white/75">Programas prácticos y mentorías personalizadas para avanzar con claridad hacia la vida que quieres construir.</p>
+        <p class="mt-4 max-w-xl text-lg text-black/70 dark:text-white/75">Programas prácticos y mentorías personalizadas para avanzar con claridad hacia la vida que quieres construir.</p>
     </div>
 </section>
 

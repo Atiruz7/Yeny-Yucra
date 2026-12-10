@@ -13,6 +13,7 @@ final class ProductController
     public function index(): void
     {
         Auth::require();
+        Database::ensureProductColumns();
         $products = Database::all(
             'SELECT p.*, (SELECT COUNT(*) FROM product_images pi WHERE pi.product_id = p.id) AS images_count,
                     (SELECT path FROM product_images pi WHERE pi.product_id = p.id ORDER BY sort ASC, id ASC LIMIT 1) AS image
@@ -28,10 +29,13 @@ final class ProductController
     public function create(): void
     {
         Auth::require();
+        Database::ensureProductColumns();
+        $categories = Database::all("SELECT DISTINCT TRIM(category) AS name FROM products WHERE TRIM(COALESCE(category, '')) != '' ORDER BY name ASC");
         view('admin/products/form', [
             'pageTitle' => 'Nuevo producto',
             'product' => null,
             'images' => [],
+            'categories' => array_column($categories, 'name'),
             'action' => '/admin/products',
         ], 'admin');
     }
@@ -40,6 +44,7 @@ final class ProductController
     {
         Auth::require();
         csrf_verify();
+        Database::ensureProductColumns();
 
         $title = trim((string) ($_POST['title'] ?? ''));
         if ($title === '') {
@@ -48,11 +53,13 @@ final class ProductController
         }
 
         Database::execute(
-            'INSERT INTO products (title, price, description, active) VALUES (:title, :price, :description, :active)',
+            'INSERT INTO products (title, category, price, description, in_stock, active) VALUES (:title, :category, :price, :description, :in_stock, :active)',
             [
                 'title' => $title,
+                'category' => trim((string) ($_POST['category'] ?? '')),
                 'price' => $this->price($_POST['price'] ?? ''),
                 'description' => trim((string) ($_POST['description'] ?? '')),
+                'in_stock' => isset($_POST['in_stock']) ? 1 : 0,
                 'active' => isset($_POST['active']) ? 1 : 0,
             ]
         );
@@ -74,6 +81,7 @@ final class ProductController
     public function edit(string $id): void
     {
         Auth::require();
+        Database::ensureProductColumns();
         $product = Database::first('SELECT * FROM products WHERE id = :id', ['id' => (int) $id]);
         if ($product === null) {
             flash('error', 'Producto no encontrado.');
@@ -81,11 +89,13 @@ final class ProductController
         }
 
         $images = Database::all('SELECT * FROM product_images WHERE product_id = :id ORDER BY sort ASC, id ASC', ['id' => (int) $id]);
+        $categories = Database::all("SELECT DISTINCT TRIM(category) AS name FROM products WHERE TRIM(COALESCE(category, '')) != '' ORDER BY name ASC");
 
         view('admin/products/form', [
             'pageTitle' => 'Editar producto',
             'product' => $product,
             'images' => $images,
+            'categories' => array_column($categories, 'name'),
             'action' => '/admin/products/' . (int) $id,
         ], 'admin');
     }
@@ -94,6 +104,7 @@ final class ProductController
     {
         Auth::require();
         csrf_verify();
+        Database::ensureProductColumns();
 
         $product = Database::first('SELECT * FROM products WHERE id = :id', ['id' => (int) $id]);
         if ($product === null) {
@@ -108,11 +119,13 @@ final class ProductController
         }
 
         Database::execute(
-            'UPDATE products SET title = :title, price = :price, description = :description, active = :active WHERE id = :id',
+            'UPDATE products SET title = :title, category = :category, price = :price, description = :description, in_stock = :in_stock, active = :active WHERE id = :id',
             [
                 'title' => $title,
+                'category' => trim((string) ($_POST['category'] ?? '')),
                 'price' => $this->price($_POST['price'] ?? ''),
                 'description' => trim((string) ($_POST['description'] ?? '')),
+                'in_stock' => isset($_POST['in_stock']) ? 1 : 0,
                 'active' => isset($_POST['active']) ? 1 : 0,
                 'id' => (int) $id,
             ]

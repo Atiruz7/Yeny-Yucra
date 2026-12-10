@@ -68,4 +68,26 @@ final class Database
     {
         return (int) self::connection()->lastInsertId();
     }
+
+    /**
+     * Garantiza columnas recientes en la tabla products para bases SQLite ya existentes.
+     */
+    public static function ensureProductColumns(): void
+    {
+        static $checked = false;
+        if ($checked) {
+            return;
+        }
+        $checked = true;
+
+        $cols = self::all('PRAGMA table_info(products)');
+        $names = array_column($cols, 'name');
+
+        if (!in_array('category', $names, true)) {
+            self::connection()->exec("ALTER TABLE products ADD COLUMN category TEXT DEFAULT ''");
+        }
+        if (!in_array('in_stock', $names, true)) {
+            self::connection()->exec('ALTER TABLE products ADD COLUMN in_stock INTEGER NOT NULL DEFAULT 1');
+        }
+    }
 }

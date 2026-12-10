@@ -90,12 +90,12 @@ foreach ($benefits as $b) {
 echo "Beneficios sembrados: " . count($benefits) . "\n";
 
 /* ------------------------------- Productos ------------------------------- */
-$insertProduct = $pdo->prepare('INSERT INTO products (title, price, description, active) VALUES (:title, :price, :description, 1)');
+$insertProduct = $pdo->prepare('INSERT INTO products (title, category, price, description, in_stock, active) VALUES (:title, :category, :price, :description, 1, 1)');
 $products = [
-    ['title' => 'Agenda de crecimiento personal', 'price' => 59.0, 'description' => 'Una agenda diseñada para organizar tus metas, hábitos y reflexiones diarias.'],
-    ['title' => 'Cuaderno de gratitud', 'price' => 39.0, 'description' => 'Ejercicios guiados para cultivar la gratitud y la claridad mental cada día.'],
-    ['title' => 'Set de aromaterapia', 'price' => 89.0, 'description' => 'Aceites esenciales y difusor para crear espacios de calma y bienestar.'],
-    ['title' => 'Kit de bienestar', 'price' => 120.0, 'description' => 'Una selección de productos para tu rutina de autocuidado y equilibrio.'],
+    ['title' => 'Agenda de crecimiento personal', 'category' => 'Papelería', 'price' => 59.0, 'description' => 'Una agenda diseñada para organizar tus metas, hábitos y reflexiones diarias.'],
+    ['title' => 'Cuaderno de gratitud', 'category' => 'Papelería', 'price' => 39.0, 'description' => 'Ejercicios guiados para cultivar la gratitud y la claridad mental cada día.'],
+    ['title' => 'Set de aromaterapia', 'category' => 'Bienestar', 'price' => 89.0, 'description' => 'Aceites esenciales y difusor para crear espacios de calma y bienestar.'],
+    ['title' => 'Kit de bienestar', 'category' => 'Bienestar', 'price' => 120.0, 'description' => 'Una selección de productos para tu rutina de autocuidado y equilibrio.'],
 ];
 foreach ($products as $p) {
     $insertProduct->execute($p);

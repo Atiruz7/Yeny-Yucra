@@ -20,10 +20,13 @@
                     <?php endif; ?>
                 </div>
                 <div class="flex flex-1 flex-col p-4">
+                    <?php if (!empty($p['category'])): ?>
+                        <span class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-crimson"><?= e($p['category']) ?></span>
+                    <?php endif; ?>
                     <div class="flex items-start justify-between gap-2">
                         <h2 class="font-serif text-base font-semibold leading-snug text-brand-900"><?= e($p['title']) ?></h2>
-                        <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold <?= $p['active'] ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600' ?>">
-                            <?= $p['active'] ? 'Activo' : 'Oculto' ?>
+                        <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold <?= !$p['active'] ? 'bg-gray-200 text-gray-600' : (empty($p['in_stock']) ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700') ?>">
+                            <?= !$p['active'] ? 'Oculto' : (empty($p['in_stock']) ? 'Agotado' : 'Activo') ?>
                         </span>
                     </div>
                     <p class="mt-1 text-sm font-semibold text-brand-700"><?= e(money((float) $p['price']) ?: 'Sin precio') ?></p>

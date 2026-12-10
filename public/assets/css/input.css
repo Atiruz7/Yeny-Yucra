@@ -7,7 +7,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-black font-sans text-white antialiased;
+    @apply bg-white font-sans text-black antialiased transition-colors duration-200 dark:bg-black dark:text-white;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-wide;
@@ -22,7 +22,7 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black;
   }
   .btn-primary {
     @apply btn bg-crimson text-white shadow-soft hover:bg-crimson/65 focus-visible:ring-crimson;
@@ -31,7 +31,7 @@
     @apply btn bg-crimson text-white shadow-soft hover:bg-crimson/65 focus-visible:ring-crimson;
   }
   .btn-outline {
-    @apply btn border border-white/30 text-white hover:border-crimson hover:bg-crimson/45 focus-visible:ring-crimson;
+    @apply btn border border-black/25 text-black hover:border-crimson hover:bg-crimson hover:text-white focus-visible:ring-crimson dark:border-white/30 dark:text-white dark:hover:border-crimson dark:hover:bg-crimson/45;
   }
   .admin-shell .btn-outline {
     @apply border-black/25 text-black hover:border-crimson hover:bg-crimson hover:text-white;
@@ -43,10 +43,10 @@
     @apply btn bg-white text-black shadow-soft hover:bg-white/90 focus-visible:ring-white;
   }
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-crimson/65 bg-crimson/45 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-crimson/45 bg-crimson/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-crimson dark:border-crimson/65 dark:bg-crimson/45 dark:text-white;
   }
   .card {
-    @apply rounded-3xl bg-white text-black shadow-card;
+    @apply rounded-3xl border border-black/10 bg-white text-black shadow-card dark:border-white/10;
   }
   .field {
     @apply w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-sm text-black shadow-sm outline-none transition placeholder:text-black/40 focus:border-crimson focus:ring-2 focus:ring-crimson/45;
@@ -55,10 +55,10 @@
     @apply mb-1.5 block text-sm font-semibold text-black/80;
   }
   .nav-link {
-    @apply relative rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:text-white;
+    @apply relative rounded-full px-4 py-2 text-sm font-medium text-black/75 transition hover:text-black dark:text-white/75 dark:hover:text-white;
   }
   .nav-link-active {
-    @apply border border-crimson/65 bg-crimson/45 text-white;
+    @apply border border-crimson/45 bg-crimson/10 text-crimson dark:border-crimson/65 dark:bg-crimson/45 dark:text-white;
   }
   .admin-link {
     @apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-white/70 transition hover:bg-crimson/45 hover:text-white;

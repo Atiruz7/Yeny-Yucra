@@ -38,9 +38,16 @@ final class BannerController
         Auth::require();
         csrf_verify();
 
+        $kind = $this->kind($_POST['kind'] ?? 'hero');
+        $bg = null;
+        $video = null;
+
         try {
-            $bg = Upload::store('bg_image', 'hero', 'image');
-            $video = Upload::store('video', 'cafe', 'video');
+            if ($kind === 'cafe') {
+                $video = Upload::store('video', 'cafe', 'video');
+            } else {
+                $bg = Upload::store('bg_image', 'hero', 'image');
+            }
         } catch (\RuntimeException $e) {
             flash('error', $e->getMessage());
             redirect('/admin/banners/create');
@@ -50,7 +57,7 @@ final class BannerController
             'INSERT INTO banners (kind, title, description, bg_image, video, button1_title, button1_url, button2_title, button2_url, active, sort)
              VALUES (:kind, :title, :description, :bg, :video, :b1t, :b1u, :b2t, :b2u, :active, :sort)',
             [
-                'kind' => $this->kind($_POST['kind'] ?? 'hero'),
+                'kind' => $kind,
                 'title' => trim((string) ($_POST['title'] ?? '')),
                 'description' => trim((string) ($_POST['description'] ?? '')),
                 'bg' => $bg,
@@ -95,15 +102,22 @@ final class BannerController
             redirect('/admin/banners');
         }
 
+        $kind = $this->kind($_POST['kind'] ?? $banner['kind']);
+
         try {
-            $bg = Upload::store('bg_image', 'hero', 'image') ?? $banner['bg_image'];
-            $video = Upload::store('video', 'cafe', 'video') ?? $banner['video'];
+            if ($kind === 'cafe') {
+                $bg = null;
+                $video = Upload::store('video', 'cafe', 'video') ?? $banner['video'];
+            } else {
+                $bg = Upload::store('bg_image', 'hero', 'image') ?? $banner['bg_image'];
+                $video = null;
+            }
         } catch (\RuntimeException $e) {
             flash('error', $e->getMessage());
             redirect('/admin/banners/' . (int) $id . '/edit');
         }
 
-        // Si se reemplazó el archivo anterior, elimínalo.
+        // Si se reemplazó o dejó de aplicar el archivo anterior, elimínalo.
         if ($bg !== $banner['bg_image'] && $banner['bg_image']) {
             Upload::delete($banner['bg_image']);
         }
@@ -116,7 +130,7 @@ final class BannerController
              button1_title = :b1t, button1_url = :b1u, button2_title = :b2t, button2_url = :b2u, active = :active, sort = :sort
              WHERE id = :id',
             [
-                'kind' => $this->kind($_POST['kind'] ?? $banner['kind']),
+                'kind' => $kind,
                 'title' => trim((string) ($_POST['title'] ?? '')),
                 'description' => trim((string) ($_POST['description'] ?? '')),
                 'bg' => $bg,

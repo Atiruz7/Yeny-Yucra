@@ -10,17 +10,34 @@ $isEdit = $product !== null;
     <div class="card p-6">
         <h2 class="font-serif text-lg font-semibold text-brand-900">Datos del producto</h2>
         <div class="mt-5 space-y-5">
-            <div>
-                <label class="label" for="title">Título <span class="text-red-500">*</span></label>
-                <input id="title" name="title" type="text" value="<?= e((string) ($product['title'] ?? '')) ?>" required class="field">
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    <label class="label" for="title">Título <span class="text-red-500">*</span></label>
+                    <input id="title" name="title" type="text" value="<?= e((string) ($product['title'] ?? '')) ?>" required class="field">
+                </div>
+                <div>
+                    <label class="label" for="category">Categoría (opcional)</label>
+                    <input id="category" name="category" type="text" list="product-categories" value="<?= e((string) ($product['category'] ?? '')) ?>" placeholder="Ej: Bienestar, Papelería" class="field">
+                    <?php if (!empty($categories)): ?>
+                        <datalist id="product-categories">
+                            <?php foreach ($categories as $cat): ?>
+                                <option value="<?= e((string) $cat) ?>">
+                            <?php endforeach; ?>
+                        </datalist>
+                    <?php endif; ?>
+                </div>
             </div>
             <div class="grid gap-5 sm:grid-cols-2">
                 <div>
                     <label class="label" for="price">Precio (opcional)</label>
                     <input id="price" name="price" type="text" inputmode="decimal" value="<?= e($product['price'] !== null && $product['price'] !== '' ? (string) $product['price'] : '') ?>" placeholder="59.90" class="field">
                 </div>
-                <div class="flex items-end">
-                    <label class="flex items-center gap-3 pb-3 text-sm font-medium text-ink/70">
+                <div class="flex flex-wrap items-end gap-6 pb-3">
+                    <label class="flex items-center gap-3 text-sm font-medium text-ink/70">
+                        <input type="checkbox" name="in_stock" value="1" <?= !$isEdit || !empty($product['in_stock']) ? 'checked' : '' ?> class="h-4 w-4 rounded border-sand text-brand-600 focus:ring-brand-400">
+                        Disponible (en stock)
+                    </label>
+                    <label class="flex items-center gap-3 text-sm font-medium text-ink/70">
                         <input type="checkbox" name="active" value="1" <?= !$isEdit || $product['active'] ? 'checked' : '' ?> class="h-4 w-4 rounded border-sand text-brand-600 focus:ring-brand-400">
                         Producto visible
                     </label>

@@ -71,8 +71,8 @@ $iconOptions = ['sparkles' => 'Destello', 'academic' => 'Académico', 'home' => 
     </div>
 
     <div class="card p-6">
-        <h2 class="font-serif text-lg font-semibold text-brand-900">Código QR de la tienda</h2>
-        <p class="mt-1 text-sm text-ink/50">Se muestra en el footer para que tus clientes escaneen y visiten la tienda.</p>
+        <h2 class="font-serif text-lg font-semibold text-brand-900">Código QR de pago</h2>
+        <p class="mt-1 text-sm text-ink/50">Se usa en el carrito de compras para que tus clientes descarguen o escaneen el QR al pagar.</p>
         <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
             <?php if ($qr): ?>
                 <img src="<?= e(upload_path($qr)) ?>" alt="QR actual" class="h-28 w-28 rounded-xl border border-sand bg-white object-contain p-2">
