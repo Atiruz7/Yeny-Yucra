@@ -1,6 +1,9 @@
 <?php
 $appName = setting('brand_name', config('app.name'));
 $brandLogo = trim((string) setting('brand_logo', ''));
+$isAdmin = \App\Auth::check();
+$adminUrl = url($isAdmin ? '/admin' : '/admin/login');
+$adminLabel = $isAdmin ? 'Ir al panel administrativo' : 'Iniciar sesión';
 ?>
 <header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/90 backdrop-blur-xl transition-colors duration-300 dark:border-crimson/35 dark:bg-black/90">
     <div class="container-x flex h-20 items-center justify-between gap-4">
@@ -36,6 +39,14 @@ $brandLogo = trim((string) setting('brand_logo', ''));
                 <?= icon('calendar', 'h-4 w-4') ?>
                 <span>Agendar cita</span>
             </a>
+            <a
+                href="<?= e($adminUrl) ?>"
+                title="<?= e($adminLabel) ?>"
+                aria-label="<?= e($adminLabel) ?>"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 text-neutral-500 transition-colors duration-200 hover:border-crimson hover:text-crimson dark:border-white/15 dark:text-neutral-400 dark:hover:border-crimson dark:hover:text-white"
+            >
+                <?= icon('user', 'h-4 w-4') ?>
+            </a>
         </div>
 
         <div class="flex items-center gap-2 lg:hidden">
@@ -61,6 +72,9 @@ $brandLogo = trim((string) setting('brand_logo', ''));
             <a href="<?= url('/tienda') ?>" class="rounded-xl px-4 py-3 text-sm font-semibold <?= is_active('/tienda') ? 'border border-crimson/40 bg-crimson/10 text-crimson dark:border-crimson/60 dark:bg-crimson/25 dark:text-white' : 'text-neutral-700 dark:text-neutral-300' ?>">Tienda virtual</a>
             <a href="<?= e(whatsapp_link(setting('cafe_whatsapp_message'))) ?>" target="_blank" rel="noopener" class="btn-primary mt-2">
                 <?= icon('whatsapp', 'h-4 w-4') ?><span>Agendar cita</span>
+            </a>
+            <a href="<?= e($adminUrl) ?>" class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium text-neutral-500 transition hover:text-crimson dark:text-neutral-400 dark:hover:text-white">
+                <?= icon('user', 'h-3.5 w-3.5') ?><span><?= e($isAdmin ? 'Panel administrativo' : 'Iniciar sesión') ?></span>
             </a>
         </nav>
     </div>

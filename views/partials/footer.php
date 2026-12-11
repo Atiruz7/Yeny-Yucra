@@ -9,7 +9,6 @@ $tiktok = setting('tiktok_url');
 $facebook = setting('facebook_url');
 $instagram = setting('instagram_url');
 $footerExtra = trim((string) setting('footer_extra', ''));
-$qrPath = trim((string) setting('qr_image', ''));
 $year = date('Y');
 ?>
 <footer class="mt-24 border-t border-crimson/35 bg-black text-neutral-300">
@@ -81,16 +80,6 @@ $year = date('Y');
                     </li>
                 <?php endif; ?>
             </ul>
-
-            <?php if ($qrPath !== ''): ?>
-                <div class="mt-6 inline-flex items-center gap-3 rounded-2xl border border-crimson/35 bg-white/5 p-3">
-                    <img src="<?= e(upload_path($qrPath)) ?>" alt="Código QR de la tienda" loading="lazy" class="h-14 w-14 rounded-xl bg-white object-contain p-1">
-                    <div class="text-xs">
-                        <p class="font-semibold text-white">QR de pago</p>
-                        <p class="text-neutral-400">Disponible en tu carrito</p>
-                    </div>
-                </div>
-            <?php endif; ?>
         </div>
     </div>
 

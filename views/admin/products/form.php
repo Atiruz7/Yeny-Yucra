@@ -59,12 +59,15 @@ $isEdit = $product !== null;
                 <?php foreach ($images as $img): ?>
                     <div class="group relative overflow-hidden rounded-2xl border border-sand">
                         <img src="<?= e(upload_path($img['path'])) ?>" alt="" class="aspect-square h-full w-full object-cover">
-                        <form method="post" action="<?= url('/admin/products/' . (int) $product['id'] . '/images/' . (int) $img['id'] . '/delete') ?>" data-confirm="¿Eliminar esta imagen?" class="absolute right-1.5 top-1.5">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white shadow transition hover:bg-red-700">
-                                <?= icon('trash', 'h-3.5 w-3.5') ?>
-                            </button>
-                        </form>
+                        <button
+                            type="submit"
+                            form="delete-product-image-<?= (int) $img['id'] ?>"
+                            data-confirm="¿Eliminar esta imagen?"
+                            aria-label="Eliminar imagen"
+                            class="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white shadow transition hover:bg-red-700"
+                        >
+                            <?= icon('trash', 'h-3.5 w-3.5') ?>
+                        </button>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -81,3 +84,11 @@ $isEdit = $product !== null;
         <a href="<?= url('/admin/products') ?>" class="btn-outline">Cancelar</a>
     </div>
 </form>
+
+<?php if (!empty($images)): ?>
+    <?php foreach ($images as $img): ?>
+        <form id="delete-product-image-<?= (int) $img['id'] ?>" method="post" action="<?= url('/admin/products/' . (int) $product['id'] . '/images/' . (int) $img['id'] . '/delete') ?>" class="hidden">
+            <?= csrf_field() ?>
+        </form>
+    <?php endforeach; ?>
+<?php endif; ?>

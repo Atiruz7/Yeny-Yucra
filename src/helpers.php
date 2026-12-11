@@ -248,6 +248,7 @@ if (!function_exists('icon')) {
             'minus' => '<path d="M5 12h14"/>',
             'download' => '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/>',
             'qr' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',
+            'user' => '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
             'menu-alt' => '<path d="M4 6h16M4 12h16M4 18h10"/>',
         ];
         $path = $paths[$name] ?? $paths['star'];
