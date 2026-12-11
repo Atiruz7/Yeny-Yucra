@@ -77,12 +77,12 @@ foreach ($banners as $b) {
 echo "Banners sembrados: " . count($banners) . "\n";
 
 /* ------------------------------ Beneficios ------------------------------- */
-$insertBenefit = $pdo->prepare('INSERT INTO benefits (icon, title, "text", sort) VALUES (:icon, :title, :text, :sort)');
+$insertBenefit = $pdo->prepare('INSERT INTO benefits (icon, title, "text", link, active, sort) VALUES (:icon, :title, :text, :link, 1, :sort)');
 $benefits = [
-    ['icon' => 'sparkles', 'title' => 'Desarrollo personal', 'text' => 'Herramientas y acompañamiento para conocerte, sanar y crecer con propósito.', 'sort' => 0],
-    ['icon' => 'academic', 'title' => 'Cursos y mentorías', 'text' => 'Programas prácticos para desbloquear tu potencial y avanzar con claridad.', 'sort' => 1],
-    ['icon' => 'home', 'title' => 'Bienes raíces', 'text' => 'Asesoría para invertir y construir patrimonio de forma segura y consciente.', 'sort' => 2],
-    ['icon' => 'bag', 'title' => 'Productos seleccionados', 'text' => 'Una tienda virtual con productos pensados para tu bienestar y crecimiento.', 'sort' => 3],
+    ['icon' => 'sparkles', 'title' => 'Desarrollo personal', 'text' => 'Herramientas y acompañamiento para conocerte, sanar y crecer con propósito.', 'link' => '#proposito', 'sort' => 0],
+    ['icon' => 'academic', 'title' => 'Cursos y mentorías', 'text' => 'Programas prácticos para desbloquear tu potencial y avanzar con claridad.', 'link' => '/cursos', 'sort' => 1],
+    ['icon' => 'home', 'title' => 'Bienes raíces', 'text' => 'Asesoría para invertir y construir patrimonio de forma segura y consciente.', 'link' => '#cafe', 'sort' => 2],
+    ['icon' => 'bag', 'title' => 'Productos seleccionados', 'text' => 'Una tienda virtual con productos pensados para tu bienestar y crecimiento.', 'link' => '/tienda', 'sort' => 3],
 ];
 foreach ($benefits as $b) {
     $insertBenefit->execute($b);
@@ -117,9 +117,36 @@ echo "Cursos sembrados: " . count($courses) . "\n";
 /* ------------------------------- Ajustes --------------------------------- */
 $insertSetting = $pdo->prepare('INSERT INTO settings (key, value) VALUES (:key, :value)');
 $settings = [
+    'brand_name' => 'Yeny Yucra',
+    'brand_logo' => '',
     'site_tagline' => 'Desarrollo personal, mentorías y bienes raíces',
-    'purpose_text' => 'Mi propósito no es enseñarte a tener riqueza. Es ayudarte a creer en ti y en lo que puedes construir. Sueño con ver más personas sabias, dueñas de su futuro. Empieza a creer que mereces lo mejor. Y empieza hoy.',
+    'purpose_badge' => 'MI MISIÓN, MI PROPÓSITO',
+    'purpose_title' => 'Creo en el potencial que cada persona lleva dentro.',
+    'purpose_subtitle' => 'Mi propósito es acompañarte a descubrir lo que puedes construir y ayudarte a dar el siguiente paso.',
+    'purpose_quote' => 'Sueño con ver más personas sabias, dueñas de su futuro.',
+    'purpose_text' => "Mi propósito no es enseñarte a tener riqueza.\nEs ayudarte a creer en ti y en lo que puedes construir.\nSueño con ver más personas sabias, dueñas de su futuro.\nEmpieza a creer que mereces lo mejor.\nY empieza hoy.",
+    'purpose_cards' => json_encode([
+        ['text' => 'Mi propósito no es enseñarte a tener riqueza.', 'sort' => 1, 'active' => 1],
+        ['text' => 'Es ayudarte a creer en ti y en lo que puedes construir.', 'sort' => 2, 'active' => 1],
+        ['text' => 'Sueño con ver más personas sabias, dueñas de su futuro.', 'sort' => 3, 'active' => 1],
+        ['text' => 'Empieza a creer que mereces lo mejor.', 'sort' => 4, 'active' => 1],
+        ['text' => 'Y empieza hoy.', 'sort' => 5, 'active' => 1],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    'purpose_image' => '',
+    'benefits_badge' => 'Áreas de oportunidad',
+    'benefits_title' => 'Un acompañamiento integral para tu crecimiento',
+    'benefits_subtitle' => 'Cuatro pilares diseñados para impulsar tu mentalidad, formación, patrimonio y bienestar diario.',
+    'courses_badge' => 'Cursos y mentorías',
+    'courses_title' => 'Aprende y transforma tu vida',
+    'courses_subtitle' => 'Programas prácticos y acompañamiento cercano para llevar tu potencial al siguiente nivel.',
+    'products_badge' => 'Tienda virtual',
+    'products_title' => 'Productos para tu bienestar',
+    'products_subtitle' => 'Selección pensada para acompañarte en tu rutina diaria de energía, enfoque y cuidado personal.',
+    'cta_title' => 'Empieza a creer que mereces lo mejor. Y empieza hoy.',
+    'cta_subtitle' => 'Conversemos sobre tu siguiente paso. Estoy aquí para acompañarte.',
+    'cta_button_text' => 'Agendar cita por WhatsApp',
     'footer_about' => 'Yeny Yucra acompaña a personas que quieren crecer, sanar y construir un futuro con propósito.',
+    'footer_extra' => 'Atención personalizada · Asesoría DXN · Mentorías online y presenciales',
     'contact_email' => 'hola@yenyyucra.com',
     'contact_phone' => '+51 958 580 806',
     'contact_address' => 'Perú',
@@ -129,6 +156,20 @@ $settings = [
     'instagram_url' => '',
     'qr_image' => '',
     'cafe_whatsapp_message' => 'Deseo conversar mientras nos tomamos un café, mi nombre es: ',
+    'sec_hero_active' => '1',
+    'sec_hero_order' => '1',
+    'sec_purpose_active' => '1',
+    'sec_purpose_order' => '2',
+    'sec_cafe_active' => '1',
+    'sec_cafe_order' => '3',
+    'sec_benefits_active' => '1',
+    'sec_benefits_order' => '4',
+    'sec_courses_active' => '1',
+    'sec_courses_order' => '5',
+    'sec_products_active' => '1',
+    'sec_products_order' => '6',
+    'sec_cta_active' => '1',
+    'sec_cta_order' => '7',
 ];
 foreach ($settings as $key => $value) {
     $insertSetting->execute(['key' => $key, 'value' => $value]);

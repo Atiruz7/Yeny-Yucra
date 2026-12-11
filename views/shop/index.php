@@ -25,13 +25,14 @@ $fromItem = $total > 0 ? (($page - 1) * $perPage) + 1 : 0;
 $toItem = min($total, $page * $perPage);
 ?>
 
-<section class="relative overflow-hidden border-b border-black/10 bg-gradient-to-br from-crimson/10 via-white to-white text-black dark:border-crimson/45 dark:from-crimson/45 dark:via-black dark:to-black dark:text-white">
-    <div class="pointer-events-none absolute inset-0 bg-grain opacity-40"></div>
-    <div class="container-x relative py-12 sm:py-16">
-        <span class="badge"><?= icon('bag', 'h-4 w-4') ?> Tienda virtual</span>
-        <h1 class="mt-4 font-display text-3xl font-semibold sm:text-5xl">Nuestra tienda</h1>
-        <p class="mt-3 max-w-2xl text-base text-black/70 dark:text-white/75 sm:text-lg">
-            Elige lo que te guste, arma tu carrito y envíanos tu pedido por WhatsApp.
+<section class="relative overflow-hidden border-b border-crimson/35 bg-black text-white">
+    <div class="pointer-events-none absolute inset-0 bg-grain opacity-30"></div>
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-crimson/30 blur-[120px]"></div>
+    <div class="container-x relative py-14 sm:py-18">
+        <span data-reveal class="badge-dark"><?= icon('bag', 'h-3.5 w-3.5 text-crimson') ?> Tienda virtual</span>
+        <h1 data-reveal data-reveal-delay="80" class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Nuestra tienda</h1>
+        <p data-reveal data-reveal-delay="140" class="mt-3 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">
+            <?= e(setting('products_subtitle', 'Elige lo que te guste, arma tu carrito y envíanos tu pedido por WhatsApp.')) ?>
         </p>
 
         <!-- Buscador -->
@@ -40,7 +41,7 @@ $toItem = min($total, $page * $perPage);
                 <input type="hidden" name="categoria" value="<?= e($category) ?>">
             <?php endif; ?>
             <div class="relative flex items-center">
-                <span class="pointer-events-none absolute left-4 text-black/45 dark:text-white/50">
+                <span class="pointer-events-none absolute left-4 text-neutral-400">
                     <?= icon('search', 'h-5 w-5') ?>
                 </span>
                 <input
@@ -50,14 +51,14 @@ $toItem = min($total, $page * $perPage);
                     placeholder="¿Qué estás buscando?"
                     data-shop-search-input
                     aria-label="Buscar productos"
-                    class="w-full rounded-full border border-black/15 bg-white py-3.5 pl-12 pr-12 text-sm text-black shadow-sm outline-none transition placeholder:text-black/45 focus:border-crimson focus:ring-2 focus:ring-crimson/45 dark:border-white/20 dark:bg-black/80 dark:text-white dark:placeholder:text-white/45"
+                    class="w-full rounded-full border border-white/20 bg-white/10 py-3.5 pl-12 pr-12 text-sm text-white backdrop-blur-md outline-none transition placeholder:text-neutral-400 focus:border-crimson focus:bg-black/80 focus:ring-2 focus:ring-crimson/45"
                 >
                 <?php if ($search !== ''): ?>
                     <a
                         href="<?= e($buildQuery(['search' => '', 'page' => 1])) ?>"
                         aria-label="Limpiar búsqueda"
                         title="Limpiar búsqueda"
-                        class="absolute right-3 flex h-8 w-8 items-center justify-center rounded-full text-black/50 transition hover:bg-crimson/10 hover:text-crimson dark:text-white/60 dark:hover:bg-crimson/45 dark:hover:text-white"
+                        class="absolute right-3 flex h-8 w-8 items-center justify-center rounded-full text-neutral-300 transition hover:bg-crimson/30 hover:text-white"
                     >
                         <?= icon('close', 'h-4 w-4') ?>
                     </a>
@@ -111,8 +112,8 @@ $toItem = min($total, $page * $perPage);
             <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-crimson/15 text-crimson">
                 <?= icon('bag', 'h-8 w-8') ?>
             </span>
-            <h2 class="mt-5 font-display text-xl font-semibold text-black">No hay productos para mostrar</h2>
-            <p class="mt-2 text-sm text-black/65">
+            <h2 class="mt-5 font-display text-xl font-semibold text-neutral-900 dark:text-white">No hay productos para mostrar</h2>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
                 <?= ($search !== '' || $category !== '') ? 'Prueba con otro término de búsqueda o categoría.' : 'Muy pronto agregaremos productos a la tienda.' ?>
             </p>
             <?php if ($search !== '' || $category !== ''): ?>

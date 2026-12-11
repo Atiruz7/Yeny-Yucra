@@ -37,13 +37,14 @@ $cartPayload = json_encode([
     <div class="mt-8 grid gap-10 md:grid-cols-2">
         <!-- Galería -->
         <div>
-            <div class="relative overflow-hidden rounded-3xl border border-black/10 bg-white shadow-card dark:border-crimson/45">
-                <div class="aspect-square w-full">
+            <div class="group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-card dark:border-crimson/45 dark:bg-neutral-950">
+                <div class="aspect-square w-full overflow-hidden">
                     <?php if ($mainImage): ?>
-                        <img id="product-main-image" src="<?= e($mainImageUrl) ?>" alt="<?= e($product['title']) ?>" class="h-full w-full object-cover">
+                        <img id="product-main-image" src="<?= e($mainImageUrl) ?>" alt="<?= e($product['title']) ?>" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <?php else: ?>
-                        <div class="flex h-full w-full items-center justify-center bg-black/5 text-crimson/60">
-                            <?= icon('bag', 'h-24 w-24') ?>
+                        <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-900 via-brand-900 to-black p-8 text-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson"><?= e($category !== '' ? $category : 'Yeny Yucra') ?></span>
+                            <span class="font-display text-xl font-bold"><?= e($product['title']) ?></span>
                         </div>
                     <?php endif; ?>
                 </div>

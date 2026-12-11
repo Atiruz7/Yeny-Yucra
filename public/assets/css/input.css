@@ -7,13 +7,13 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-black antialiased transition-colors duration-200 dark:bg-black dark:text-white;
+    @apply bg-white font-sans text-neutral-900 antialiased transition-colors duration-300 dark:bg-black dark:text-white;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-wide;
+    @apply font-display tracking-tight;
   }
   ::selection {
-    @apply bg-crimson/45 text-white;
+    @apply bg-crimson text-white;
   }
 }
 
@@ -21,33 +21,65 @@
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
+
+  /* Botones interactivos con estados normal, hover, active, focus y loading */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black;
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 ease-out active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-60 dark:focus-visible:ring-offset-black;
   }
+  .btn svg {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .btn:hover svg[data-btn-arrow] {
+    @apply translate-x-1;
+  }
+  .btn.is-loading {
+    @apply pointer-events-none opacity-80;
+  }
+  .btn.is-loading::after {
+    content: "";
+    @apply ml-1 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent;
+  }
+
   .btn-primary {
-    @apply btn bg-crimson text-white shadow-soft hover:bg-crimson/65 focus-visible:ring-crimson;
+    @apply btn bg-crimson text-white shadow-soft hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-glow active:translate-y-0;
   }
   .btn-gold {
-    @apply btn bg-crimson text-white shadow-soft hover:bg-crimson/65 focus-visible:ring-crimson;
+    @apply btn-primary;
   }
   .btn-outline {
-    @apply btn border border-black/25 text-black hover:border-crimson hover:bg-crimson hover:text-white focus-visible:ring-crimson dark:border-white/30 dark:text-white dark:hover:border-crimson dark:hover:bg-crimson/45;
+    @apply btn border border-neutral-300 bg-transparent text-neutral-900 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white hover:shadow-soft dark:border-white/25 dark:text-white dark:hover:border-crimson dark:hover:bg-crimson;
   }
-  .admin-shell .btn-outline {
-    @apply border-black/25 text-black hover:border-crimson hover:bg-crimson hover:text-white;
-  }
-  .admin-shell .card {
-    @apply border border-black/10;
+  .btn-ghost-dark {
+    @apply btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:shadow-soft;
   }
   .btn-light {
-    @apply btn bg-white text-black shadow-soft hover:bg-white/90 focus-visible:ring-white;
+    @apply btn bg-white text-black shadow-card hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-glow;
   }
+
+  .admin-shell .btn-outline {
+    @apply border-black/20 text-black hover:border-crimson hover:bg-crimson hover:text-white;
+  }
+  .admin-shell .card {
+    @apply border border-black/10 bg-white text-black;
+  }
+
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-crimson/45 bg-crimson/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-crimson dark:border-crimson/65 dark:bg-crimson/45 dark:text-white;
+    @apply inline-flex items-center gap-2 rounded-full border border-crimson/35 bg-crimson/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson dark:border-crimson/55 dark:bg-crimson/20 dark:text-white;
   }
+  .badge-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-crimson/60 bg-crimson/20 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm;
+  }
+
   .card {
-    @apply rounded-3xl border border-black/10 bg-white text-black shadow-card dark:border-white/10;
+    @apply rounded-3xl border border-neutral-200/90 bg-white text-neutral-900 shadow-card transition-all duration-300 dark:border-white/10 dark:bg-neutral-950 dark:text-white;
   }
+  .card-course {
+    @apply relative flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white text-neutral-900 shadow-card transition-all duration-500 ease-out hover:-translate-y-2 hover:border-crimson/60 hover:shadow-glow dark:border-white/10 dark:bg-neutral-950 dark:text-white dark:hover:border-crimson/70;
+  }
+  .card-course:hover .card-course-cta {
+    @apply border-crimson bg-crimson text-white shadow-soft;
+  }
+
   .field {
     @apply w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-sm text-black shadow-sm outline-none transition placeholder:text-black/40 focus:border-crimson focus:ring-2 focus:ring-crimson/45;
   }
@@ -55,10 +87,10 @@
     @apply mb-1.5 block text-sm font-semibold text-black/80;
   }
   .nav-link {
-    @apply relative rounded-full px-4 py-2 text-sm font-medium text-black/75 transition hover:text-black dark:text-white/75 dark:hover:text-white;
+    @apply relative rounded-full px-4 py-2 text-sm font-semibold text-neutral-700 transition-colors duration-200 hover:text-crimson dark:text-neutral-300 dark:hover:text-white;
   }
   .nav-link-active {
-    @apply border border-crimson/45 bg-crimson/10 text-crimson dark:border-crimson/65 dark:bg-crimson/45 dark:text-white;
+    @apply border border-crimson/35 bg-crimson/10 text-crimson dark:border-crimson/60 dark:bg-crimson/25 dark:text-white;
   }
   .admin-link {
     @apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-white/70 transition hover:bg-crimson/45 hover:text-white;
@@ -73,7 +105,98 @@
     text-wrap: balance;
   }
   .bg-grain {
-    background-image: radial-gradient(circle at 1px 1px, rgba(223, 37, 49, 0.22) 1px, transparent 0);
-    background-size: 22px 22px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(223, 37, 49, 0.2) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+/* ======================== ANIMACIONES DE ENTRADA ======================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+[data-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==================== CARRUSEL HORIZONTAL CONTINUO ==================== */
+.marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ==================== STORYTELLING INTERACTIVO ==================== */
+.story-card {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+.story-card.is-visible {
+  opacity: 0.88;
+}
+.story-card.is-visible.is-story-past {
+  opacity: 0.62;
+}
+.story-card.is-visible.is-story-past:hover {
+  opacity: 0.94;
+}
+.story-card.is-visible.is-story-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1.018);
+  border-color: rgba(223, 37, 49, 0.58);
+  box-shadow: 0 24px 60px -22px rgba(223, 37, 49, 0.34);
+}
+.story-card.is-story-active .story-card-num {
+  border-color: rgba(223, 37, 49, 0.6);
+  background-color: rgba(223, 37, 49, 0.22);
+  color: #ffffff;
+}
+[data-story-item].is-story-active .story-card-dot {
+  background-color: #df2531;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(223, 37, 49, 0.22);
+}
+[data-story-item].is-story-past .story-card-dot {
+  background-color: #b81d27;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .story-card.is-visible.is-story-active {
+    transform: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
   }
 }

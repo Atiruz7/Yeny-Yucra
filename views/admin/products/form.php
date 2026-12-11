@@ -77,7 +77,7 @@ $isEdit = $product !== null;
     </div>
 
     <div class="flex items-center gap-3">
-        <button type="submit" class="btn-primary"><?= icon('check', 'h-4 w-4') ?> Guardar</button>
+        <button type="submit" data-loading-submit class="btn-primary"><?= icon('check', 'h-4 w-4') ?> Guardar</button>
         <a href="<?= url('/admin/products') ?>" class="btn-outline">Cancelar</a>
     </div>
 </form>

@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS benefits (
     icon   TEXT,
     title  TEXT,
     "text" TEXT,
+    image  TEXT,
+    link   TEXT    DEFAULT '',
+    active INTEGER NOT NULL DEFAULT 1,
     sort   INTEGER NOT NULL DEFAULT 0
 );
 

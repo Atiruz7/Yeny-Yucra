@@ -13,6 +13,7 @@ final class BannerController
     public function index(): void
     {
         Auth::require();
+        Database::ensureSchema();
         $banners = Database::all('SELECT * FROM banners ORDER BY kind ASC, sort ASC, id ASC');
         $benefits = Database::all('SELECT * FROM benefits ORDER BY sort ASC, id ASC');
 
@@ -37,16 +38,17 @@ final class BannerController
     {
         Auth::require();
         csrf_verify();
+        Database::ensureSchema();
 
         $kind = $this->kind($_POST['kind'] ?? 'hero');
         $bg = null;
         $video = null;
 
         try {
+            $bgSubdir = $kind === 'cafe' ? 'cafe' : 'hero';
+            $bg = Upload::store('bg_image', $bgSubdir, 'image');
             if ($kind === 'cafe') {
                 $video = Upload::store('video', 'cafe', 'video');
-            } else {
-                $bg = Upload::store('bg_image', 'hero', 'image');
             }
         } catch (\RuntimeException $e) {
             flash('error', $e->getMessage());
@@ -95,6 +97,7 @@ final class BannerController
     {
         Auth::require();
         csrf_verify();
+        Database::ensureSchema();
 
         $banner = Database::first('SELECT * FROM banners WHERE id = :id', ['id' => (int) $id]);
         if ($banner === null) {
@@ -103,13 +106,22 @@ final class BannerController
         }
 
         $kind = $this->kind($_POST['kind'] ?? $banner['kind']);
+        $bgSubdir = $kind === 'cafe' ? 'cafe' : 'hero';
 
         try {
-            if ($kind === 'cafe') {
+            $newBg = Upload::store('bg_image', $bgSubdir, 'image');
+            $bg = $newBg ?? $banner['bg_image'];
+            if (!empty($_POST['remove_bg_image']) && $newBg === null) {
                 $bg = null;
-                $video = Upload::store('video', 'cafe', 'video') ?? $banner['video'];
+            }
+
+            if ($kind === 'cafe') {
+                $newVideo = Upload::store('video', 'cafe', 'video');
+                $video = $newVideo ?? $banner['video'];
+                if (!empty($_POST['remove_video']) && $newVideo === null) {
+                    $video = null;
+                }
             } else {
-                $bg = Upload::store('bg_image', 'hero', 'image') ?? $banner['bg_image'];
                 $video = null;
             }
         } catch (\RuntimeException $e) {
@@ -117,7 +129,6 @@ final class BannerController
             redirect('/admin/banners/' . (int) $id . '/edit');
         }
 
-        // Si se reemplazó o dejó de aplicar el archivo anterior, elimínalo.
         if ($bg !== $banner['bg_image'] && $banner['bg_image']) {
             Upload::delete($banner['bg_image']);
         }

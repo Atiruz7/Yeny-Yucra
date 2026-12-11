@@ -6,7 +6,7 @@ $cards = [
     ['label' => 'Banners', 'value' => $stats['banners'], 'icon' => 'image', 'url' => '/admin/banners'],
     ['label' => 'Productos', 'value' => $stats['products'], 'icon' => 'bag', 'url' => '/admin/products'],
     ['label' => 'Cursos', 'value' => $stats['courses'], 'icon' => 'academic', 'url' => '/admin/courses'],
-    ['label' => 'Beneficios', 'value' => $stats['benefits'], 'icon' => 'sparkles', 'url' => '/admin/banners'],
+    ['label' => 'Áreas', 'value' => $stats['benefits'], 'icon' => 'sparkles', 'url' => '/admin/settings'],
 ];
 ?>
 <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

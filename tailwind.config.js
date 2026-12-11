@@ -33,13 +33,14 @@ module.exports = {
         ink: '#000000',
       },
       fontFamily: {
-        display: ['Mokoto', 'Orbitron', '"Open Sans"', 'sans-serif'],
-        serif: ['Mokoto', 'Orbitron', '"Open Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Open Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Plus Jakarta Sans"', '"Open Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Open Sans"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 12px 40px -12px rgba(223, 37, 49, 0.45)',
-        card: '0 18px 50px -20px rgba(0, 0, 0, 0.65)',
+        soft: '0 14px 40px -12px rgba(223, 37, 49, 0.45)',
+        glow: '0 0 0 1px rgba(223, 37, 49, 0.35), 0 24px 60px -15px rgba(223, 37, 49, 0.35)',
+        card: '0 18px 50px -20px rgba(0, 0, 0, 0.35)',
       },
       borderRadius: {
         '4xl': '2rem',

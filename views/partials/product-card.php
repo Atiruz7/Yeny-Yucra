@@ -17,15 +17,18 @@ $cartPayload = json_encode([
     'url' => $detailUrl,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?>
-<article class="group card flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-crimson hover:shadow-soft">
-    <a href="<?= e($detailUrl) ?>" class="relative block aspect-square w-full overflow-hidden bg-black/5">
+<article class="card-course group h-full">
+    <a href="<?= e($detailUrl) ?>" class="relative block aspect-square w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
         <?php if ($imgUrl !== ''): ?>
-            <img src="<?= e($imgUrl) ?>" alt="<?= e($p['title']) ?>" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <img src="<?= e($imgUrl) ?>" alt="<?= e($p['title']) ?>" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
         <?php else: ?>
-            <div class="flex h-full w-full items-center justify-center text-crimson/60">
-                <?= icon('bag', 'h-14 w-14') ?>
+            <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-900 via-brand-900 to-black p-6 text-center text-white/80">
+                <span class="font-display text-xs font-bold uppercase tracking-[0.2em] text-crimson"><?= e($category !== '' ? $category : 'Yeny Yucra') ?></span>
+                <span class="font-display text-sm font-semibold leading-snug text-white/90 line-clamp-2"><?= e($p['title']) ?></span>
             </div>
         <?php endif; ?>
+
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
 
         <?php if (!$inStock): ?>
             <span class="absolute left-3 top-3 rounded-full bg-black/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -36,15 +39,21 @@ $cartPayload = json_encode([
 
     <div class="flex flex-1 flex-col p-4 sm:p-5">
         <?php if ($category !== ''): ?>
-            <p class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-black/50"><?= e($category) ?></p>
+            <p class="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-crimson"><?= e($category) ?></p>
         <?php endif; ?>
 
-        <a href="<?= e($detailUrl) ?>" class="line-clamp-2 font-display text-base font-semibold leading-snug text-black transition group-hover:text-crimson sm:text-lg">
+        <a href="<?= e($detailUrl) ?>" class="line-clamp-2 font-display text-base font-bold leading-snug text-neutral-900 transition-colors duration-300 group-hover:text-crimson dark:text-white sm:text-lg">
             <?= e($p['title']) ?>
         </a>
 
+        <?php if (!empty($p['description'])): ?>
+            <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                <?= e($p['description']) ?>
+            </p>
+        <?php endif; ?>
+
         <div class="mt-auto flex items-center justify-between gap-2 pt-4">
-            <span class="text-sm font-bold text-crimson sm:text-base"><?= e($priceLabel) ?></span>
+            <span class="text-sm font-extrabold text-crimson sm:text-base"><?= e($priceLabel) ?></span>
 
             <button
                 type="button"
@@ -53,7 +62,7 @@ $cartPayload = json_encode([
                 aria-label="Agregar <?= e($p['title']) ?> al carrito"
                 title="<?= $inStock ? 'Agregar al carrito' : 'Producto agotado' ?>"
                 <?= $inStock ? '' : 'disabled' ?>
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition <?= $inStock ? 'bg-crimson text-white shadow-soft hover:bg-crimson/80 active:scale-95' : 'cursor-not-allowed bg-black/15 text-black/35' ?>"
+                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 <?= $inStock ? 'bg-crimson text-white shadow-soft hover:scale-105 hover:bg-brand-600 active:scale-95' : 'cursor-not-allowed bg-neutral-200 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-600' ?>"
             >
                 <span data-add-icon><?= icon('plus', 'h-4 w-4') ?></span>
                 <span data-added-icon class="hidden"><?= icon('check', 'h-4 w-4') ?></span>

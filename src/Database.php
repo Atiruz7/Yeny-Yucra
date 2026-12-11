@@ -74,20 +74,37 @@ final class Database
      */
     public static function ensureProductColumns(): void
     {
+        self::ensureSchema();
+    }
+
+    /**
+     * Garantiza columnas y ajustes recientes en bases SQLite ya existentes sin perder datos.
+     */
+    public static function ensureSchema(): void
+    {
         static $checked = false;
         if ($checked) {
             return;
         }
         $checked = true;
 
-        $cols = self::all('PRAGMA table_info(products)');
-        $names = array_column($cols, 'name');
-
-        if (!in_array('category', $names, true)) {
+        $productCols = array_column(self::all('PRAGMA table_info(products)'), 'name');
+        if (!in_array('category', $productCols, true)) {
             self::connection()->exec("ALTER TABLE products ADD COLUMN category TEXT DEFAULT ''");
         }
-        if (!in_array('in_stock', $names, true)) {
+        if (!in_array('in_stock', $productCols, true)) {
             self::connection()->exec('ALTER TABLE products ADD COLUMN in_stock INTEGER NOT NULL DEFAULT 1');
+        }
+
+        $benefitCols = array_column(self::all('PRAGMA table_info(benefits)'), 'name');
+        if (!in_array('image', $benefitCols, true)) {
+            self::connection()->exec('ALTER TABLE benefits ADD COLUMN image TEXT');
+        }
+        if (!in_array('link', $benefitCols, true)) {
+            self::connection()->exec("ALTER TABLE benefits ADD COLUMN link TEXT DEFAULT ''");
+        }
+        if (!in_array('active', $benefitCols, true)) {
+            self::connection()->exec('ALTER TABLE benefits ADD COLUMN active INTEGER NOT NULL DEFAULT 1');
         }
     }
 }
